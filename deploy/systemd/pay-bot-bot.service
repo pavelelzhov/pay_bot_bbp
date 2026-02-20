@@ -1,0 +1,9 @@
+[Unit]
+Description=Pay Bot Telegram
+After=network.target
+[Service]
+WorkingDirectory=/opt/pay_bot_bbp
+ExecStart=/opt/pay_bot_bbp/.venv/bin/python -m app.bot.main
+Restart=always
+[Install]
+WantedBy=multi-user.target
