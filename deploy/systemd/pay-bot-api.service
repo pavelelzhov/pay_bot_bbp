@@ -1,0 +1,9 @@
+[Unit]
+Description=Pay Bot API
+After=network.target
+[Service]
+WorkingDirectory=/opt/pay_bot_bbp
+ExecStart=/opt/pay_bot_bbp/.venv/bin/uvicorn app.api.main:app --host 0.0.0.0 --port 8000
+Restart=always
+[Install]
+WantedBy=multi-user.target

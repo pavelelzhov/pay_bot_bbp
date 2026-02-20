@@ -1,0 +1,24 @@
+services:
+  db:
+    image: postgres:16
+    restart: always
+    env_file: .env
+    volumes: ["pg_data:/var/lib/postgresql/data"]
+  api:
+    image: pay_bot_bbp:latest
+    command: uvicorn app.api.main:app --host 0.0.0.0 --port 8000
+    restart: always
+    env_file: .env
+    depends_on: [db]
+  bot:
+    image: pay_bot_bbp:latest
+    command: python -m app.bot.main
+    restart: always
+    env_file: .env
+  worker:
+    image: pay_bot_bbp:latest
+    command: python -m app.services.worker
+    restart: always
+    env_file: .env
+volumes:
+  pg_data:
